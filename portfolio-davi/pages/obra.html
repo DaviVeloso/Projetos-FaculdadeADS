@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obra</title>
+  <link rel="stylesheet" href="../vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../" data-pagina="obra">
+
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header id="topo"></header>
+
+  <main id="conteudo" class="secao pt-4">
+    <div class="container-xl">
+
+      <!-- Obra não encontrada -->
+      <div id="obraNaoEncontrada" class="vazio" hidden>
+        <h1 class="h3">Obra não encontrada</h1>
+        <p>Ela pode ter sido removida.</p>
+        <a class="btn botao" href="../index.html#portfolio">Voltar ao portfólio</a>
+      </div>
+
+      <div id="obraConteudo" hidden>
+        <nav class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3" aria-label="Navegação entre obras">
+          <a class="texto-suave" href="../index.html#portfolio">&larr; Voltar ao portfólio</a>
+          <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-sm btn-outline-secondary" id="obraAnterior" aria-label="Obra anterior">&larr; Anterior</a>
+            <span class="texto-suave small" id="obraPosicao"></span>
+            <a class="btn btn-sm btn-outline-secondary" id="obraProxima" aria-label="Próxima obra">Próxima &rarr;</a>
+          </div>
+        </nav>
+
+        <div class="row g-4 g-lg-5">
+          <!-- Imagem -->
+          <div class="col-lg-8">
+            <button type="button" class="obra-grande" id="botaoZoom" aria-label="Ampliar imagem">
+              <img id="obraImagem" alt="">
+              <span class="obra-grande-dica">Clique para ampliar</span>
+            </button>
+
+            <!-- Processo: vídeo (YouTube) e etapas -->
+            <section id="processo" class="mt-4" hidden aria-labelledby="tituloProcesso">
+              <h2 class="h5" id="tituloProcesso">Processo</h2>
+              <div id="blocoVideo" class="mb-3" hidden>
+                <div class="video-caixa" id="videoCaixa"></div>
+              </div>
+              <div id="blocoEtapas" hidden>
+                <div class="etapas-galeria" id="etapasGaleria"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Informações -->
+          <div class="col-lg-4">
+            <div class="painel-obra">
+              <a class="artista-chip mb-3" id="obraArtista" href="../index.html#inicio"></a>
+              <h1 class="h3 mb-3" id="obraTitulo"></h1>
+
+              <div id="obraDono" class="d-flex flex-wrap gap-2 mb-3" hidden>
+                <a class="btn btn-sm btn-outline-secondary" id="botaoEditar" href="#">Editar obra</a>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="botaoExcluir">Excluir</button>
+              </div>
+
+              <p id="obraDescricao" class="texto-quebra"></p>
+              <dl class="ficha">
+                <dt>Categoria</dt><dd id="obraCategoria"></dd>
+                <dt>Ferramentas</dt><dd id="obraFerramentas"></dd>
+                <dt>Publicada em</dt><dd id="obraData"></dd>
+              </dl>
+              <div id="obraTags" class="d-flex flex-wrap gap-2 mb-4"></div>
+
+              <div class="cartao-pedido">
+                <p class="mb-2" id="textoPedido">Gostou? Peça uma arte no mesmo estilo.</p>
+                <button type="button" class="btn botao w-100" id="botaoPedirParecida" data-pedir>Pedir comissão parecida</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mais obras -->
+        <section class="mt-5" id="maisObras" hidden aria-labelledby="tituloMais">
+          <h2 class="h5" id="tituloMais">Mais obras</h2>
+          <ul class="grade-obras grade-pequena list-unstyled" id="maisObrasLista"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Janela de zoom -->
+  <div class="modal fade" id="modalZoom" tabindex="-1" aria-label="Imagem ampliada" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content zoom-conteudo">
+        <button type="button" class="btn-close btn-close-white zoom-fechar" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        <img id="zoomImagem" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div id="rodape"></div>
+
+  <script src="../vendor/jquery.min.js"></script>
+  <script src="../vendor/bootstrap.bundle.min.js"></script>
+  <script src="../js/dados-base.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/obra.js"></script>
+</body>
+</html>

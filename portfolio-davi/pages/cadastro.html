@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar a conta do artista</title>
+  <link rel="stylesheet" href="../vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../" data-pagina="cadastro">
+
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header id="topo"></header>
+
+  <main id="conteudo" class="secao">
+    <div class="container-xl">
+      <div class="caixa-auth">
+        <h1 class="h2">Criar a conta do artista</h1>
+        <p class="texto-suave">Esta conta é a do dono do portfólio. Com ela você edita o perfil, publica as obras e recebe os pedidos de comissão.</p>
+
+        <div id="jaExiste" class="alert alert-info" role="status" hidden>
+          Este portfólio já tem um artista cadastrado. <a href="login.html" class="alert-link">Entre na conta</a> para editar.
+        </div>
+
+        <form id="formCadastro" novalidate>
+          <div class="campo mb-3">
+            <label for="nome" class="form-label">Nome (como aparece no perfil)</label>
+            <input type="text" id="nome" name="nome" class="form-control" autocomplete="name" maxlength="60" required>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="campo mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" id="email" name="email" class="form-control" autocomplete="email" maxlength="120" required>
+            <div class="form-text">Use o seu Gmail: é nele que você entra e recebe os pedidos de comissão.</div>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="campo mb-3">
+            <label for="telefone" class="form-label">Telefone / WhatsApp (opcional)</label>
+            <input type="tel" id="telefone" name="telefone" class="form-control" autocomplete="tel" inputmode="numeric" placeholder="(00) 00000-0000">
+            <div class="form-text">Só aparece no site se você ligar essa opção no Painel.</div>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="campo mb-3">
+            <label for="senha" class="form-label">Senha</label>
+            <div class="input-group">
+              <input type="password" id="senha" name="senha" class="form-control" autocomplete="new-password" required>
+              <button type="button" class="btn btn-outline-secondary" id="verSenha" aria-pressed="false">Mostrar</button>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="form-text">Mínimo de 8 caracteres, com letras e números.</div>
+            <div class="medidor mt-2" aria-hidden="true"><div class="medidor-barra" id="medidorSenha"></div></div>
+            <small id="medidorTexto" class="texto-suave" aria-live="polite"></small>
+          </div>
+
+          <div class="campo mb-3">
+            <label for="senha2" class="form-label">Repita a senha</label>
+            <input type="password" id="senha2" name="senha2" class="form-control" autocomplete="new-password" required>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="campo form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="autoria" name="autoria" required>
+            <label class="form-check-label" for="autoria">Declaro que as obras que vou publicar são de minha autoria.</label>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <button type="submit" class="btn botao w-100" id="botaoCadastro">Criar conta</button>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+
+  <script src="../vendor/jquery.min.js"></script>
+  <script src="../vendor/bootstrap.bundle.min.js"></script>
+  <script src="../js/dados-base.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,16 +1,42 @@
+/* =====================================================================
+   Estilo do portfólio (N2) — perfil de UM artista, inspirado no ArtStation.
+   Mantém a identidade da N1 (fundo escuro, acento azul e detalhes cromados)
+   e convive com o Bootstrap 5.3: o Bootstrap cuida da grade, formulários e
+   componentes; aqui ficam só os ajustes do site.
+   ===================================================================== */
+
 /* ===== Variáveis de cor ===== */
 :root {
   --fundo: #101215;
+  --fundo-2: #14171b;
   --painel: #181b20;
   --borda: #2a2f37;
   --texto: #e9ecef;
   --suave: #9aa3ad;
   --acento: #8fc1e8;
+  --verde: #4fae7a;
   --cromo: linear-gradient(135deg, #f4f6f8 0%, #8d98a5 40%, #e3e8ed 60%, #6b7581 100%);
+
+  /* Faz o Bootstrap usar a paleta do site */
+  --bs-body-bg: var(--fundo);
+  --bs-body-color: var(--texto);
+  --bs-border-color: var(--borda);
+  --bs-link-color: var(--acento);
+  --bs-link-hover-color: #b9d9f2;
+  --bs-link-color-rgb: 143, 193, 232;
+  --bs-link-hover-color-rgb: 185, 217, 242;
+  --bs-secondary-color: var(--suave);
 }
 
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--fundo);
+  --bs-body-color: var(--texto);
+  --bs-tertiary-bg: var(--painel);
+}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* O atributo hidden precisa vencer qualquer "display" definido por classes */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body {
   background: var(--fundo);
@@ -18,162 +44,528 @@ body {
   font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   line-height: 1.6;
 }
-img { display: block; max-width: 100%; height: auto; }
-a { color: var(--acento); }
+img { max-width: 100%; height: auto; }
+
 a:focus-visible, button:focus-visible, input:focus-visible,
-select:focus-visible, textarea:focus-visible {
+select:focus-visible, textarea:focus-visible, .btn:focus-visible {
   outline: 3px solid var(--acento);
   outline-offset: 2px;
+  box-shadow: none;
 }
 
+.texto-suave { color: var(--suave); }
+.texto-quebra { white-space: pre-line; overflow-wrap: anywhere; }
 
+/* Link "pular para o conteúdo" (acessibilidade) */
+.pular-conteudo {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--acento);
+  color: #101215;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: top 0.15s;
+}
+.pular-conteudo:focus { top: 0.5rem; }
+
+/* ===== Topo / menu ===== */
 .topo {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  padding: 0.9rem 5%;
-  background: rgba(16, 18, 21, 0.95);
+  background: rgba(16, 18, 21, 0.96);
   border-bottom: 1px solid var(--borda);
+  padding: 0.55rem 0;
+  z-index: 1020;
 }
-.logo {
+.logo { color: var(--texto); font-weight: 800; font-size: 1.1rem; }
+.logo:hover { color: var(--texto); }
+.menu .nav-link { color: var(--suave); }
+.menu .nav-link:hover, .menu .nav-link:focus { color: var(--texto); }
+.topo .navbar-toggler { border-color: var(--borda); }
+
+.botao-conta {
+  background: var(--painel);
+  border: 1px solid var(--borda);
   color: var(--texto);
-  font-weight: 800;
-  font-size: 1.2rem;
-  text-decoration: none;
 }
-.menu { display: flex; gap: 1.5rem; list-style: none; }
-.menu a { color: var(--suave); text-decoration: none; }
-.menu a:hover { color: var(--texto); }
+.botao-conta:hover, .botao-conta:focus, .botao-conta.show { background: #20242b; color: var(--texto); border-color: var(--suave); }
 
-
-.secao { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
-.secao h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
-
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: 3rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 5%;
-}
-.hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 800;
-  color: #e3e8ed; /* cor de reserva */
-  background: var(--cromo);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.hero p { color: var(--suave); font-size: 1.15rem; margin: 1.2rem 0 2rem; max-width: 34rem; }
-.botoes { display: flex; flex-wrap: wrap; gap: 1rem; }
-.hero-arte img { width: 100%; border-radius: 6px; border: 1px solid var(--borda); }
-.hero-arte figcaption, .galeria figcaption {
-  color: var(--suave);
+/* Barra que só o artista logado vê */
+.barra-dono {
+  background: #1d2a36;
+  border-bottom: 1px solid #2c4253;
+  color: #cfe3f3;
   font-size: 0.9rem;
-  padding-top: 0.4rem;
+  padding: 0.5rem 0;
 }
 
-
-.botao {
+/* ===== Avatar ===== */
+.avatar {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.avatar-iniciais {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3a4654, #222a33);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ===== Botões do site (cromado) ===== */
+.btn.botao {
+  --bs-btn-color: #101215;
+  --bs-btn-hover-color: #101215;
+  --bs-btn-active-color: #101215;
+  --bs-btn-disabled-color: #101215;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-font-weight: 700;
+  background: var(--cromo);
   border: 0;
   border-radius: 4px;
-  background: var(--cromo);
-  color: #101215;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
 }
-.botao:hover { filter: brightness(1.1); }
-.botao-contorno {
+.btn.botao:not(.btn-sm) { padding: 0.65rem 1.4rem; }
+.btn.botao:hover { filter: brightness(1.1); background: var(--cromo); }
+.btn.botao:disabled, .btn.botao.disabled { opacity: 0.6; }
+
+.btn.botao-contorno {
+  --bs-btn-color: var(--texto);
+  --bs-btn-hover-color: var(--texto);
+  --bs-btn-active-color: var(--texto);
   background: transparent;
-  color: var(--texto);
   border: 1px solid var(--suave);
 }
+.btn.botao-contorno:hover { background: rgba(255, 255, 255, 0.08); filter: none; }
 
-
-.galeria { column-count: 3; column-gap: 1rem; }
-.galeria figure { break-inside: avoid; margin-bottom: 1rem; }
-.galeria img {
-  width: 100%;
-  border-radius: 6px;
-  border: 1px solid var(--borda);
-  transition: transform 0.2s;
-}
-.galeria img:hover { transform: scale(1.02); }
-
-
-.sobre article { max-width: 42rem; }
-.sobre p + p { margin-top: 1rem; }
-
-
-.cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-.cartoes article {
+.botao-social {
+  --bs-btn-color: var(--texto);
+  --bs-btn-hover-color: var(--texto);
   background: var(--painel);
   border: 1px solid var(--borda);
-  border-left: 4px solid var(--acento);
+}
+.botao-social:hover { border-color: var(--suave); background: #20242b; }
+
+/* ===== Seções ===== */
+.secao { padding: 4rem 0; }
+.secao h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+.secao-alternada { background: var(--fundo-2); border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.secao-perfil { padding-top: 1.5rem; padding-bottom: 4rem; }
+
+/* ===== Capa do perfil (banner + foto + nome) ===== */
+.perfil-capa { position: relative; }
+.perfil-banner {
+  height: clamp(180px, 28vw, 340px);
+  background-color: #1c2128;
+  background-image: linear-gradient(135deg, #1c2128, #38404b);
+  background-size: cover;
+  background-position: center;
+}
+.perfil-banner.sem-banner { background-image: linear-gradient(135deg, #1c2128, #38404b) !important; }
+.perfil-capa-painel .perfil-banner { height: clamp(140px, 18vw, 220px); }
+
+.perfil-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  position: relative;
+  padding-top: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+/* Só a foto sobe por cima do banner; o nome fica abaixo dele, sempre legível. */
+.perfil-avatar {
+  margin-top: -84px;
+  flex: none;
+  border: 4px solid var(--fundo);
+  border-radius: 50%;
+  background: var(--fundo);
+  line-height: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.perfil-identidade { flex: 1 1 16rem; min-width: 0; padding-bottom: 0.2rem; }
+.perfil-identidade h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.01em; }
+.perfil-titulo { color: #c9d1d9; font-size: 1.05rem; }
+.perfil-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding-bottom: 0.3rem; }
+
+.lista-social { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.selo-status {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--suave);
+  background: var(--painel);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.selo-status::before { content: "●"; margin-right: 0.4rem; color: #c2675e; }
+.selo-status.aberto { border-color: var(--verde); color: #7fd6a4; background: rgba(79, 174, 122, 0.12); }
+.selo-status.aberto::before { color: var(--verde); }
+
+/* ===== Grade de obras (quadrados, estilo ArtStation) ===== */
+.grade-obras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.grade-pequena { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.obra-cartao { margin: 0; }
+.obra-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--painel);
+  color: var(--texto);
+  text-decoration: none;
+}
+.obra-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s, filter 0.3s;
+}
+.obra-sobre {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 0.8rem 0.7rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.obra-titulo { font-weight: 700; line-height: 1.25; }
+.obra-categoria { color: #c9d1d9; font-size: 0.8rem; }
+.obra-link:hover img, .obra-link:focus-visible img { transform: scale(1.05); filter: brightness(1.05); }
+.obra-link:hover .obra-sobre, .obra-link:focus-visible .obra-sobre { opacity: 1; transform: none; }
+.obra-link:focus-visible { outline-offset: -3px; }
+.obra-selo {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.1rem 0.5rem;
   border-radius: 4px;
+  background: rgba(16, 18, 21, 0.85);
+  color: var(--texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Filtros e busca */
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filtro {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  color: var(--suave);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+}
+.filtro:hover { color: var(--texto); border-color: var(--suave); background: var(--painel); }
+.filtro.ativo { background: var(--cromo); color: #101215; border-color: transparent; font-weight: 700; }
+.busca { width: min(100%, 20rem); }
+
+/* ===== Sobre / comissões / contato ===== */
+.bio { font-size: 1.05rem; max-width: 46rem; }
+.cartao-info {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
   padding: 1.5rem;
 }
-.cartoes h3 { margin-bottom: 0.5rem; }
-.cartoes p { color: var(--suave); }
+.cartao-comissao { display: flex; flex-direction: column; border-left: 4px solid var(--acento); }
+.cartao-comissao p { color: var(--suave); }
+.cartao-comissao .preco { color: var(--texto); font-weight: 700; }
+.cartao-comissao .btn { align-self: flex-start; }
 
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.2rem; margin: 1rem 0; }
+.ficha dt { color: var(--suave); font-weight: 500; }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+.cartao-info .ficha { margin: 0; }
 
-.contato form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 36rem; }
-.contato label { margin-top: 0.6rem; font-weight: 600; }
-.contato input, .contato select, .contato textarea {
-  padding: 0.7rem;
+.como-funciona {
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--borda);
+  border-radius: 6px;
+  color: var(--suave);
+}
+.como-funciona ol { padding-left: 1.2rem; }
+
+.canais li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borda);
+  overflow-wrap: anywhere;
+}
+.canal-rotulo { color: var(--suave); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.cartao-form { padding: 1.5rem; background: var(--painel); border: 1px solid var(--borda); border-radius: 6px; max-width: none; }
+
+/* Resultado depois de enviar um pedido */
+.resultado-envio {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--borda);
+  background: var(--painel);
+}
+.resultado-envio.ok { border-color: var(--verde); }
+.resultado-envio.pendente { border-color: #6a5a2a; }
+.resultado-icone { font-size: 2.2rem; line-height: 1; margin-bottom: 0.5rem; }
+.resultado-envio.ok .resultado-icone { color: #7fd6a4; }
+
+/* ===== Formulários ===== */
+.formulario { max-width: 36rem; }
+.formulario-largo { max-width: 64rem; }
+.form-control, .form-select {
+  background-color: var(--painel);
+  border-color: var(--borda);
+  color: var(--texto);
+}
+.cartao-form .form-control, .cartao-form .form-select { background-color: var(--fundo); }
+.form-control:focus, .form-select:focus {
+  background-color: var(--painel);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 0.2rem rgba(143, 193, 232, 0.25);
+}
+.form-text { color: var(--suave); }
+.invalid-feedback { font-size: 0.9rem; }
+
+.caixa-auth {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2rem;
   background: var(--painel);
   border: 1px solid var(--borda);
-  border-radius: 4px;
-  color: var(--texto);
-  font: inherit;
+  border-radius: 8px;
 }
-.contato button { align-self: flex-start; margin-top: 1.2rem; }
 
+.medidor { height: 6px; background: var(--borda); border-radius: 3px; overflow: hidden; }
+.medidor-barra { height: 100%; width: 0; transition: width 0.2s, background 0.2s; }
 
-.rodape {
+/* ===== Painel do artista ===== */
+.abas { border-bottom-color: var(--borda); }
+.abas .nav-link { color: var(--suave); }
+.abas .nav-link:hover { color: var(--texto); }
+.abas .nav-link.active { background: var(--painel); color: var(--texto); border-color: var(--borda) var(--borda) var(--painel); }
+
+.vazio {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--borda);
+  border-radius: 8px;
+  color: var(--suave);
+}
+
+.lista-obras { display: grid; gap: 0.6rem; }
+.obra-linha {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+.obra-linha > img { width: 72px; height: 72px; object-fit: cover; border-radius: 4px; flex: none; }
+.obra-linha-info { flex: 1 1 auto; min-width: 0; }
+.obra-linha-info h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obra-linha-acoes { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; }
+.selo-mini { background: #252b33; color: #c9d1d9; font-weight: 600; }
+
+.lista-tipos { display: grid; gap: 0.75rem; }
+.tipo-linha {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+.pedido {
+  padding: 1rem 1.1rem;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+.pedido.nao-lido { border-left: 4px solid var(--acento); }
+
+.zona-perigo { padding: 1rem; border: 1px solid #5a2d2d; border-radius: 6px; }
+.cartao-exportar { padding: 1.25rem; border: 1px solid #2c4253; background: #16202a; border-radius: 6px; }
+.cartao-exportar code { color: #cfe3f3; }
+
+.previa-obra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  background: var(--fundo);
+  border: 1px dashed var(--borda);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.previa-obra img { max-height: 20rem; object-fit: contain; }
+.etapas-edicao { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.etapa-edicao { position: relative; width: 110px; }
+.etapa-edicao img { width: 110px; height: 80px; object-fit: cover; border: 1px solid var(--borda); border-radius: 4px; }
+.etapa-edicao .btn-close { position: absolute; top: 4px; right: 4px; background-color: rgba(0, 0, 0, 0.6); border-radius: 50%; padding: 0.35rem; }
+
+.modal-content { background: var(--painel); border-color: var(--borda); }
+/* Janelas com <form> por dentro: o form precisa ocupar a altura da janela para o
+   corpo ganhar barra de rolagem (sem isso o conteúdo era cortado, ex.: com o vídeo). */
+.modal-dialog-scrollable .modal-content > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+.modal-dialog-scrollable .modal-content > form > .modal-body { overflow-y: auto; }
+.modal-header, .modal-footer { border-color: var(--borda); }
+.modal .form-control, .modal .form-select { background-color: var(--fundo); }
+
+/* Janela de recorte (foto de perfil e banner) */
+.recorte-area {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #000;
+  border-radius: 6px;
+  cursor: grab;
+  touch-action: none;       /* o navegador não rola a página enquanto arrasta/pinça */
+  user-select: none;
+}
+.recorte-area.largo { max-width: none; }
+.recorte-area.arrastando { cursor: grabbing; }
+.recorte-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.recorte-mascara {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 6px;
+}
+/* foto de perfil: escurece tudo fora do círculo, como no WhatsApp */
+.recorte-area.redondo .recorte-mascara {
+  border-radius: 50%;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
+}
+.recorte-controles {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
-  padding: 1.5rem 5%;
+  max-width: 400px;
+  margin: 0.9rem auto 0;
+}
+.recorte-controles .form-range { flex: 1 1 auto; }
+
+/* ===== Página da obra ===== */
+.obra-grande {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: #0b0c0e;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.obra-grande img { display: block; width: 100%; max-height: 85vh; object-fit: contain; }
+.obra-grande-dica {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(16, 18, 21, 0.85);
+  color: var(--texto);
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.obra-grande:hover .obra-grande-dica, .obra-grande:focus-visible .obra-grande-dica { opacity: 1; }
+
+.painel-obra { position: sticky; top: 5rem; }
+.artista-chip { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--texto); text-decoration: none; font-weight: 600; }
+.artista-chip:hover { color: var(--acento); }
+.etiqueta { padding: 0.15rem 0.7rem; border: 1px solid var(--borda); border-radius: 999px; background: var(--painel); font-size: 0.9rem; text-decoration: none; }
+.etiqueta:hover { border-color: var(--acento); }
+.cartao-pedido { padding: 1rem; background: var(--painel); border: 1px solid var(--borda); border-radius: 6px; }
+
+.video-caixa { aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; border: 1px solid var(--borda); }
+.video-quadro { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+/* TikTok e YouTube Shorts são vídeos em pé */
+.video-caixa.video-vertical { aspect-ratio: 9 / 16; width: min(100%, 340px); margin-inline: auto; }
+
+.etapas-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.6rem; }
+.etapa-botao { position: relative; padding: 0; border: 1px solid var(--borda); border-radius: 6px; overflow: hidden; background: var(--painel); cursor: zoom-in; }
+.etapa-botao img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.etapa-num { position: absolute; top: 6px; left: 6px; min-width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(16, 18, 21, 0.85); color: var(--texto); font-size: 0.8rem; font-weight: 700; }
+
+.zoom-conteudo { position: relative; display: flex; align-items: center; justify-content: center; background: rgba(8, 9, 11, 0.97); border: 0; }
+.zoom-conteudo img { max-width: 100%; max-height: 100vh; object-fit: contain; }
+.zoom-fechar { position: absolute; top: 1rem; right: 1rem; z-index: 2; background-color: rgba(0, 0, 0, 0.6); border-radius: 50%; padding: 0.7rem; }
+
+/* ===== Rodapé ===== */
+.rodape {
+  padding: 1.5rem 0;
   border-top: 1px solid var(--borda);
   color: var(--suave);
   font-size: 0.9rem;
 }
+.link-artista { color: var(--suave); }
 
-
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; }
-  .galeria { column-count: 2; }
-  .cartoes { grid-template-columns: 1fr; }
+/* ===== Telas menores ===== */
+@media (max-width: 991.98px) {
+  .painel-obra { position: static; }
 }
 
-@media (max-width: 600px) {
-  .topo { justify-content: center; }
-  .menu { gap: 1rem; flex-wrap: wrap; justify-content: center; }
-  .secao { padding: 2.5rem 5%; }
-  .galeria { column-count: 1; }
-  .botoes .botao { width: 100%; text-align: center; }
-  .contato button { align-self: stretch; }
+@media (max-width: 767.98px) {
+  .grade-obras { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .obra-sobre { opacity: 1; transform: none; padding: 1.8rem 0.5rem 0.45rem; }
+  .obra-titulo { font-size: 0.85rem; }
+  .obra-linha { flex-wrap: wrap; }
+  .obra-linha-acoes { width: 100%; justify-content: flex-start; }
+  .tipo-linha { flex-direction: column; }
 }
 
+@media (max-width: 575.98px) {
+  .secao { padding: 2.5rem 0; }
+  .perfil-cabecalho { gap: 0.75rem; }
+  .perfil-avatar { margin-top: -64px; }
+  .perfil-avatar .avatar { width: 96px !important; height: 96px !important; }
+  .perfil-acoes { width: 100%; }
+  .caixa-auth { padding: 1.25rem; }
+  .ficha { grid-template-columns: 1fr; }
+  .ficha dd { margin-bottom: 0.4rem; }
+  .cartao-form, .cartao-info { padding: 1.1rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .galeria img { transition: none; }
+  .obra-link img, .obra-sobre, .medidor-barra, .obra-grande-dica, .pular-conteudo { transition: none; }
 }

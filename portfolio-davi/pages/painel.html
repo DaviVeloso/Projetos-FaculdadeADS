@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do artista</title>
+  <link rel="stylesheet" href="../vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-base="../" data-pagina="painel">
+
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header id="topo"></header>
+
+  <main id="conteudo">
+
+    <!-- Prévia ao vivo da capa do perfil -->
+    <section class="perfil-capa perfil-capa-painel" aria-label="Prévia do seu perfil">
+      <div class="perfil-banner" id="prevBanner"></div>
+      <div class="container-xl">
+        <div class="perfil-cabecalho">
+          <div id="prevAvatar" class="perfil-avatar"></div>
+          <div class="perfil-identidade">
+            <h1 class="h3 mb-1" id="prevNome"></h1>
+            <p class="perfil-titulo mb-0" id="prevTitulo"></p>
+          </div>
+          <div class="perfil-acoes">
+            <a class="btn botao botao-contorno btn-sm" href="../index.html">Ver meu portfólio</a>
+            <button type="button" class="btn botao btn-sm" id="botaoNovaObra">Enviar nova obra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-xl secao-perfil">
+
+      <div id="boasVindas" class="alert alert-success alert-dismissible fade show" role="status" hidden>
+        <strong>Conta criada!</strong> Complete o perfil (foto, banner e descrição), cadastre os tipos de comissão e envie as suas obras.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+      </div>
+
+      <ul class="nav nav-tabs abas" id="abas" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" id="aba-perfil" data-bs-toggle="tab" data-bs-target="#painel-perfil" type="button" role="tab" aria-controls="painel-perfil" aria-selected="true">Perfil</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="aba-obras" data-bs-toggle="tab" data-bs-target="#painel-obras" type="button" role="tab" aria-controls="painel-obras" aria-selected="false">Obras <span class="badge text-bg-secondary" id="contaObras">0</span></button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="aba-comissoes" data-bs-toggle="tab" data-bs-target="#painel-comissoes" type="button" role="tab" aria-controls="painel-comissoes" aria-selected="false">Comissões</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="aba-pedidos" data-bs-toggle="tab" data-bs-target="#painel-pedidos" type="button" role="tab" aria-controls="painel-pedidos" aria-selected="false">Pedidos <span class="badge text-bg-danger" id="contaPedidos" hidden>0</span></button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="aba-conta" data-bs-toggle="tab" data-bs-target="#painel-conta" type="button" role="tab" aria-controls="painel-conta" aria-selected="false">Conta</button></li>
+      </ul>
+
+      <div class="tab-content pt-4">
+
+        <!-- ===================== PERFIL ===================== -->
+        <div class="tab-pane fade show active" id="painel-perfil" role="tabpanel" aria-labelledby="aba-perfil" tabindex="0">
+          <form id="formPerfil" class="formulario-largo" novalidate>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <h2 class="h5">Apresentação</h2>
+                <div class="campo mb-3">
+                  <label for="fNome" class="form-label">Nome artístico</label>
+                  <input type="text" id="fNome" name="nome" class="form-control" maxlength="60" autocomplete="name" required>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="campo mb-3">
+                  <label for="fTitulo" class="form-label">Título (aparece abaixo do nome)</label>
+                  <input type="text" id="fTitulo" name="titulo" class="form-control" maxlength="80" placeholder="Ex.: Artista digital · retratos e fan art">
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6 campo">
+                    <label for="fCidade" class="form-label">Cidade</label>
+                    <input type="text" id="fCidade" name="cidade" class="form-control" maxlength="60" autocomplete="address-level2">
+                  </div>
+                  <div class="col-sm-6 campo">
+                    <label for="fFerramentas" class="form-label">Ferramentas</label>
+                    <input type="text" id="fFerramentas" name="ferramentas" class="form-control" maxlength="100" placeholder="Ex.: Clip Studio Paint">
+                  </div>
+                </div>
+                <div class="campo mb-3">
+                  <label for="fBio" class="form-label">Descrição (seção "Sobre")</label>
+                  <textarea id="fBio" name="bio" class="form-control" rows="7" placeholder="Conte quem você é, o que desenha e como trabalha."></textarea>
+                  <div class="text-end"><small class="texto-suave" id="contaBio"></small></div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <h2 class="h5">Imagens</h2>
+                <div class="campo mb-3">
+                  <label for="fBanner" class="form-label">Banner</label>
+                  <input type="file" id="fBanner" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <div class="form-text">Imagem larga que fica no topo do portfólio. Depois de escolher, você ajusta o enquadramento.</div>
+                  <div class="invalid-feedback"></div>
+                  <button type="button" class="btn btn-link btn-sm px-0 me-3" id="ajustarBanner" hidden>Ajustar enquadramento</button>
+                  <button type="button" class="btn btn-link btn-sm px-0" id="removerBanner">Remover banner</button>
+                </div>
+                <div class="campo mb-4">
+                  <label for="fAvatar" class="form-label">Foto de perfil</label>
+                  <input type="file" id="fAvatar" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <div class="form-text">Depois de escolher, arraste e use o zoom para enquadrar no círculo.</div>
+                  <div class="invalid-feedback"></div>
+                  <button type="button" class="btn btn-link btn-sm px-0 me-3" id="ajustarAvatar" hidden>Ajustar enquadramento</button>
+                  <button type="button" class="btn btn-link btn-sm px-0" id="removerAvatar">Remover foto</button>
+                </div>
+
+                <h2 class="h5">Dados de contato</h2>
+                <div class="campo mb-3">
+                  <label for="fEmail" class="form-label">E-mail (login e recebimento dos pedidos)</label>
+                  <input type="email" id="fEmail" name="email" class="form-control" autocomplete="email" required>
+                  <div class="form-text">Use o seu Gmail: é para ele que os pedidos de comissão são enviados.</div>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="campo mb-3">
+                  <label for="fTelefone" class="form-label">Telefone / WhatsApp (opcional)</label>
+                  <input type="tel" id="fTelefone" name="telefone" class="form-control" autocomplete="tel" inputmode="numeric" placeholder="(62) 99999-0000">
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-check form-switch mb-1">
+                  <input class="form-check-input" type="checkbox" role="switch" id="fMostrarEmail">
+                  <label class="form-check-label" for="fMostrarEmail">Mostrar meu e-mail na seção Contato</label>
+                </div>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" id="fMostrarTelefone">
+                  <label class="form-check-label" for="fMostrarTelefone">Mostrar meu WhatsApp na seção Contato</label>
+                </div>
+              </div>
+            </div>
+
+            <h2 class="h5 mt-2">Redes</h2>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4 campo">
+                <label for="fArtstation" class="form-label">ArtStation</label>
+                <input type="url" id="fArtstation" name="artstation" class="form-control" placeholder="https://www.artstation.com/seu-nome">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-4 campo">
+                <label for="fInstagram" class="form-label">Instagram</label>
+                <input type="url" id="fInstagram" name="instagram" class="form-control" placeholder="https://www.instagram.com/seu-nome">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-4 campo">
+                <label for="fSite" class="form-label">Outro site</label>
+                <input type="url" id="fSite" name="site" class="form-control" placeholder="https://">
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn botao" id="botaoSalvarPerfil">Salvar perfil</button>
+          </form>
+        </div>
+
+        <!-- ===================== OBRAS ===================== -->
+        <div class="tab-pane fade" id="painel-obras" role="tabpanel" aria-labelledby="aba-obras" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h2 class="h5 mb-0">Obras do portfólio</h2>
+              <p class="texto-suave small mb-0">Use as setas para mudar a ordem em que aparecem na galeria.</p>
+            </div>
+            <button type="button" class="btn botao btn-sm" id="botaoNovaObra2">Enviar nova obra</button>
+          </div>
+          <ul id="listaObras" class="lista-obras list-unstyled mb-0"></ul>
+          <div id="obrasVazio" class="vazio" hidden>
+            <p class="mb-3">Você ainda não publicou nenhuma obra.</p>
+            <button type="button" class="btn botao" id="botaoNovaObra3">Enviar a primeira obra</button>
+          </div>
+        </div>
+
+        <!-- ===================== COMISSÕES ===================== -->
+        <div class="tab-pane fade" id="painel-comissoes" role="tabpanel" aria-labelledby="aba-comissoes" tabindex="0">
+          <form id="formComissoes" class="formulario-largo" novalidate>
+            <div class="form-check form-switch mb-4">
+              <input class="form-check-input" type="checkbox" role="switch" id="kAbertas">
+              <label class="form-check-label" for="kAbertas"><strong>Comissões abertas</strong> — quando desligado, o site avisa que estão fechadas, mas o cliente ainda pode mandar mensagem.</label>
+            </div>
+
+            <h2 class="h5">Tipos de comissão</h2>
+            <p class="texto-suave small">Aparecem na seção Comissões e na lista "Tipo de pedido" do formulário do cliente.</p>
+            <div id="listaTipos" class="lista-tipos"></div>
+            <div class="campo"><input type="hidden" name="tipos"><div class="invalid-feedback d-block"></div></div>
+            <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="botaoAddTipo">+ Adicionar tipo</button>
+
+            <h2 class="h5 mt-4">Receber os pedidos no e-mail</h2>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="kEnvioEmail">
+              <label class="form-check-label" for="kEnvioEmail">Enviar cada pedido para o meu e-mail (<strong id="kEmailAtual"></strong>)</label>
+            </div>
+            <div class="alert alert-secondary small" role="note">
+              <p class="mb-2">Os pedidos são entregues pelo <strong>FormSubmit</strong> (gratuito, sem cadastro). Para funcionar:</p>
+              <ol class="mb-2 ps-3">
+                <li>O site precisa estar <strong>publicado</strong> (ex.: GitHub Pages). Aberto como arquivo no computador, o cliente recebe um botão para mandar pelo próprio e-mail.</li>
+                <li>No primeiro pedido, o FormSubmit manda um e-mail de <strong>ativação</strong> para você. Clique em "Activate Form" e pronto.</li>
+              </ol>
+              <p class="mb-0">Uma cópia de cada pedido também fica na aba <strong>Pedidos</strong>.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="botaoTesteEmail">Enviar pedido de teste / ativar</button>
+              <span class="small texto-suave" id="resultadoTeste" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn botao" id="botaoSalvarComissoes">Salvar comissões</button>
+          </form>
+        </div>
+
+        <!-- ===================== PEDIDOS ===================== -->
+        <div class="tab-pane fade" id="painel-pedidos" role="tabpanel" aria-labelledby="aba-pedidos" tabindex="0">
+          <h2 class="h5">Pedidos recebidos</h2>
+          <p class="texto-suave small">Pedidos de comissão e mensagens enviados pelo site neste navegador. Os que chegaram ao seu e-mail aparecem marcados.</p>
+          <div id="listaPedidos" class="d-grid gap-3"></div>
+          <div id="pedidosVazio" class="vazio" hidden><p class="mb-0">Nenhum pedido por enquanto.</p></div>
+        </div>
+
+        <!-- ===================== CONTA ===================== -->
+        <div class="tab-pane fade" id="painel-conta" role="tabpanel" aria-labelledby="aba-conta" tabindex="0">
+          <div class="row g-5">
+            <div class="col-md-6">
+              <h2 class="h5">Alterar senha</h2>
+              <form id="formSenha" class="formulario" novalidate>
+                <div class="campo mb-3">
+                  <label for="sAtual" class="form-label">Senha atual</label>
+                  <input type="password" id="sAtual" name="senhaAtual" class="form-control" autocomplete="current-password">
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="campo mb-3">
+                  <label for="sNova" class="form-label">Nova senha</label>
+                  <input type="password" id="sNova" name="senhaNova" class="form-control" autocomplete="new-password">
+                  <div class="form-text">Mínimo de 8 caracteres, com letras e números.</div>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <button type="submit" class="btn botao" id="botaoSenha">Alterar senha</button>
+              </form>
+
+              <div class="cartao-exportar mt-5">
+                <h2 class="h5">Publicar as alterações</h2>
+                <p class="small texto-suave">O que você muda aqui no Painel fica salvo <strong>só neste navegador</strong>. Para que todo mundo veja (o professor, os clientes, o site no GitHub), exporte e substitua o arquivo <code>js/dados-base.js</code> do projeto.</p>
+                <form id="formExportar" class="formulario" novalidate>
+                  <div class="campo mb-3">
+                    <label for="eSenha" class="form-label">Confirme a sua senha</label>
+                    <input type="password" id="eSenha" name="senhaExportar" class="form-control" autocomplete="current-password">
+                    <div class="form-text">Ela vira o login do site publicado (guardada só como hash).</div>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <button type="submit" class="btn botao" id="botaoExportar">Exportar para publicar</button>
+                </form>
+                <div id="resultadoExportar" class="alert alert-success small mt-3" role="status" hidden>
+                  <p class="mb-2"><strong>Arquivo <code>dados-base.js</code> baixado</strong> (<span id="exportarResumo"></span>). Agora:</p>
+                  <ol class="mb-0 ps-3">
+                    <li>Abra a pasta <strong>Downloads</strong> do seu computador.</li>
+                    <li>Copie o <code>dados-base.js</code> para a pasta <code>js</code> do projeto, <strong>substituindo</strong> o antigo. Se o navegador salvou como <code>dados-base (1).js</code>, renomeie para <code>dados-base.js</code>.</li>
+                    <li>Suba o arquivo novo no GitHub (pasta <code>js</code>).</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h2 class="h5">Espaço usado neste navegador</h2>
+              <p class="texto-suave small">As imagens enviadas ficam guardadas no navegador e são reduzidas automaticamente.</p>
+              <div class="progress" role="progressbar" aria-label="Espaço usado" id="barraEspaco" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar" id="barraEspacoValor" style="width:0%"></div>
+              </div>
+              <p class="small mt-2" id="textoEspaco"></p>
+
+              <div class="zona-perigo mt-4">
+                <h2 class="h6">Dados do site</h2>
+                <p class="small texto-suave mb-2"><strong>Restaurar</strong> volta ao conteúdo do arquivo <code>js/dados-base.js</code> e desfaz o que não foi exportado (login: <span id="emailExemplo"></span>).</p>
+                <button type="button" class="btn btn-sm btn-outline-warning mb-3" id="botaoRestaurar">Restaurar dados do arquivo</button>
+                <p class="small texto-suave mb-2"><strong>Começar do zero</strong> apaga a conta, as obras e os pedidos. Depois você cria a sua conta de novo.</p>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="botaoApagarTudo">Apagar tudo e começar do zero</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== JANELA: NOVA / EDITAR OBRA ===================== -->
+  <div class="modal fade" id="modalObra" tabindex="-1" aria-labelledby="tituloModalObra" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="formObra" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="tituloModalObra">Nova obra</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <div class="campo mb-2">
+                  <label for="oImagem" class="form-label" id="rotuloImagem">Imagem da obra</label>
+                  <input type="file" id="oImagem" name="imagem" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="previa-obra" id="oPrevia"><span class="texto-suave small">A prévia aparece aqui</span></div>
+              </div>
+              <div class="col-md-7">
+                <div class="campo mb-3">
+                  <label for="oTitulo" class="form-label">Título</label>
+                  <input type="text" id="oTitulo" name="titulo" class="form-control" maxlength="80" required>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6 campo">
+                    <label for="oCategoria" class="form-label">Categoria</label>
+                    <select id="oCategoria" name="categoria" class="form-select"></select>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-sm-6 campo">
+                    <label for="oFerramentas" class="form-label">Ferramentas</label>
+                    <input type="text" id="oFerramentas" name="ferramentas" class="form-control" maxlength="100" placeholder="Ex.: Clip Studio Paint">
+                  </div>
+                </div>
+                <div class="campo mb-3">
+                  <label for="oDescricao" class="form-label">Descrição</label>
+                  <textarea id="oDescricao" name="descricao" class="form-control" rows="4" placeholder="A ideia, o processo ou a história da obra."></textarea>
+                  <div class="text-end"><small class="texto-suave" id="contaDescricao"></small></div>
+                </div>
+                <div class="campo mb-3">
+                  <label for="oTags" class="form-label">Tags</label>
+                  <input type="text" id="oTags" name="tags" class="form-control" placeholder="retrato, realista, metal">
+                  <div class="form-text">Separe por vírgula (até 6). Clicando numa tag, o cliente vê obras parecidas.</div>
+                </div>
+              </div>
+            </div>
+
+            <hr>
+            <h3 class="h6">Vídeo e processo (opcional)</h3>
+            <div class="campo mb-3">
+              <label for="oVideo" class="form-label">Link do vídeo (YouTube ou TikTok)</label>
+              <input type="url" id="oVideo" name="video" class="form-control" placeholder="https://www.youtube.com/watch?v=...  ou  https://www.tiktok.com/@usuario/video/...">
+              <div class="form-text">Timelapse, speedpaint ou making of. No TikTok, use o link completo (abra o vídeo no navegador e copie o endereço). Também aceita Shorts, Vimeo e .mp4.</div>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div id="oVideoPrevia" class="video-caixa mb-3" hidden></div>
+            <div class="campo mb-2">
+              <label for="oEtapas" class="form-label">Etapas do processo (imagens)</label>
+              <input type="file" id="oEtapas" name="etapas" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+              <div class="form-text">Rascunho, cores base, render... Até 4 imagens.</div>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div id="oEtapasLista" class="etapas-edicao"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn botao" id="botaoSalvarObra">Publicar obra</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="rodape"></div>
+
+  <script src="../vendor/jquery.min.js"></script>
+  <script src="../vendor/bootstrap.bundle.min.js"></script>
+  <script src="../js/dados-base.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/recorte.js"></script>
+  <script src="../js/painel.js"></script>
+</body>
+</html>

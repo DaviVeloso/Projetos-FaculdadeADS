@@ -1,135 +1,171 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de arte digital de Davi Veloso: fan arts, estudos realistas e comissões.">
-  <title>Davi Veloso — Arte digital</title>
+  <meta name="description" content="Portfólio de arte digital: ilustrações, retratos, fan arts e pedidos de comissão.">
+  <title>Portfólio de arte digital</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-base="" data-pagina="home">
 
-  <!-- Cabeçalho com logo e menu de navegação -->
-  <header class="topo">
-    <a class="logo" href="#inicio">Davi Veloso</a>
-    <nav aria-label="Menu principal">
-      <ul class="menu">
-        <li><a href="#galeria">Galeria</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#comissoes">Comissões</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </nav>
-  </header>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
-  <main id="inicio">
+  <!-- Menu: desenhado por js/ui.js -->
+  <header id="topo"></header>
 
-    <!-- Destaque inicial -->
-    <section class="hero">
-      <div class="hero-texto">
-        <h1>Arte digital com acabamento realista e cromado</h1>
-        <p>Fan arts, estudos e comissões desenhados no Clip Studio Paint.</p>
-        <div class="botoes">
-          <a class="botao" href="#galeria">Ver galeria</a>
-          <a class="botao botao-contorno" href="#contato">Pedir uma comissão</a>
+  <main id="conteudo">
+
+    <!-- Aparece só quando o artista apagou tudo e ainda não criou a conta de novo -->
+    <section id="semArtista" class="container-xl secao" hidden>
+      <div class="caixa-auth text-center">
+        <h1 class="h3">Portfólio ainda não configurado</h1>
+        <p class="texto-suave">Crie a conta do artista para montar o perfil e publicar as obras.</p>
+        <a class="btn botao" href="pages/cadastro.html">Criar a conta do artista</a>
+      </div>
+    </section>
+
+    <div id="site" hidden>
+
+      <!-- Só o artista logado vê esta barra -->
+      <div id="barraDono" class="barra-dono" hidden>
+        <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span>Você está vendo o seu portfólio do jeito que os clientes veem.</span>
+          <span class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm btn-outline-light" href="pages/painel.html">Editar perfil</a>
+            <a class="btn btn-sm btn-outline-light" href="pages/painel.html?nova=1">Enviar nova obra</a>
+          </span>
         </div>
       </div>
-      <figure class="hero-arte">
-        <img src="img/figura-coroada.jpg" width="1400" height="788" alt="Figura encapuzada de máscara rachada e coroa de espinhos, em tons de azul sobre fundo vermelho">
-        <figcaption>Figura coroada</figcaption>
-      </figure>
-    </section>
 
-    <!-- Galeria de trabalhos (estilo ArtStation) -->
-    <section id="galeria" class="secao">
-      <h2>Galeria</h2>
-      <div class="galeria">
-        <figure>
-          <img src="img/figura-coroada.jpg" width="1400" height="788" alt="Figura encapuzada de máscara rachada e coroa de espinhos, em tons de azul sobre fundo vermelho" loading="lazy">
-          <figcaption>Figura coroada</figcaption>
-        </figure>
-        <figure>
-          <img src="img/Treino_de_pintura.png" width="1400" height="788" alt="Art semi realista="lazy">
-          <figcaption>Treino de pintura</figcaption>
-        </figure>
-        <figure>
-          <img src="img/cavaleiro-skate.jpg" width="933" height="1400" alt="Cavaleiro de armadura metálica fazendo uma manobra de skate, em preto e branco" loading="lazy">
-          <figcaption>Cavaleiro no skate</figcaption>
-        </figure>
-        <figure>
-          <img src="img/retrato-vermelho.jpg" width="933" height="1400" alt="Retrato realista de uma mulher de franja com pintura facial vermelha e branca em formato de pétalas, sobre fundo vermelho" loading="lazy">
-          <figcaption>Retrato </figcaption>
-        </figure>
-        <figure>
-          <img src="img/retrato-flor.jpg" width="1167" height="1400" alt="Retrato realista de um homem de óculos vermelhos com uma flor laranja na boca" loading="lazy">
-          <figcaption>Retrato com flor</figcaption>
-        </figure>
-        <figure>
-          <img src="img/rorschach.jpg" width="1167" height="1400" alt="Retrato realista do Rorschach, de Watchmen, com sobretudo marrom e botão de smiley manchado de sangue" loading="lazy">
-          <figcaption>Rorschach (Watchmen)</figcaption>
-        </figure>
-      </div>
-    </section>
+      <!-- Capa do perfil: banner, foto, nome, título e ações -->
+      <section id="inicio" class="perfil-capa" aria-labelledby="nomeArtista">
+        <div class="perfil-banner" id="banner"></div>
+        <div class="container-xl">
+          <div class="perfil-cabecalho">
+            <div id="avatarArtista" class="perfil-avatar"></div>
+            <div class="perfil-identidade">
+              <h1 id="nomeArtista" class="mb-1"></h1>
+              <p id="tituloArtista" class="perfil-titulo mb-1"></p>
+              <p id="cidadeArtista" class="texto-suave small mb-0"></p>
+            </div>
+            <div class="perfil-acoes">
+              <span id="seloComissoes" class="selo-status"></span>
+              <button type="button" class="btn botao" id="botaoPedir" data-pedir>Pedir comissão</button>
+              <ul class="lista-social list-unstyled mb-0" id="linksSociais"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- Sobre o artista -->
-    <section id="sobre" class="secao sobre">
-      <h2>Sobre</h2>
-      <article>
-        <p>Sou o Davi, artista digital. Desenho no Clip Studio Paint e gosto de levar o render ao realismo, principalmente em superfícies metálicas e cromadas.</p>
-        <p>Faço fan arts, estudos e comissões. Também publico meus trabalhos na <a href="https://www.artstation.com/davi_veloso" target="_blank" rel="noopener">minha página no ArtStation</a>.</p>
-      </article>
-    </section>
+      <!-- Portfólio: grade de obras -->
+      <section id="portfolio" class="secao">
+        <div class="container-xl">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+            <div>
+              <h2 class="mb-1">Portfólio</h2>
+              <p id="contagem" class="texto-suave mb-0" aria-live="polite"></p>
+            </div>
+            <div class="busca">
+              <label for="busca" class="visually-hidden">Buscar obras</label>
+              <input type="search" id="busca" class="form-control" placeholder="Buscar por título ou tag" autocomplete="off">
+            </div>
+          </div>
+          <div id="filtros" class="filtros mb-4" role="group" aria-label="Filtrar por categoria"></div>
+          <ul id="grade" class="grade-obras list-unstyled"></ul>
+          <div id="gradeVazia" class="vazio" hidden><p class="mb-0" id="gradeVaziaTexto">Nenhuma obra encontrada para esse filtro.</p></div>
+        </div>
+      </section>
 
-    <!-- Comissões -->
-    <section id="comissoes" class="secao">
-      <h2>Comissões</h2>
-      <div class="cartoes">
-        <article>
-          <h3>Fan art</h3>
-          <p>Seu personagem ou cena favorita, com cores e iluminação trabalhadas.</p>
-        </article>
-        <article>
-          <h3>Corpo inteiro</h3>
-          <p>Personagem completo, com cenário de fundo e resolução pronta para impressão.</p>
-        </article>
-        <article>
-          <h3>Render realista</h3>
-          <p>Peles, cabelos e metais com acabamento realista.</p>
-        </article>
-      </div>
-    </section>
+      <!-- Sobre -->
+      <section id="sobre" class="secao secao-alternada">
+        <div class="container-xl">
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-7">
+              <h2>Sobre</h2>
+              <p id="bioArtista" class="texto-quebra bio"></p>
+            </div>
+            <div class="col-lg-5">
+              <div class="cartao-info">
+                <dl class="ficha mb-0" id="fichaArtista"></dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- Contato (formulário sem envio real nesta etapa) -->
-    <section id="contato" class="secao contato">
-      <h2>Contato</h2>
-      <form action="#" method="post">
-        <label for="nome">Nome</label>
-        <input type="text" id="nome" name="nome" required>
+      <!-- Comissões -->
+      <section id="comissoes" class="secao">
+        <div class="container-xl">
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+            <h2 class="mb-0">Comissões</h2>
+            <span id="seloComissoes2" class="selo-status"></span>
+          </div>
+          <p class="texto-suave mb-4" id="textoComissoes"></p>
+          <div class="row g-4" id="tiposComissao"></div>
+          <div class="como-funciona mt-4">
+            <h3 class="h6 mb-2">Como funciona</h3>
+            <ol class="mb-0">
+              <li>Clique em <strong>Pedir</strong> e conte o que você quer (personagem, cena, referências, prazo).</li>
+              <li>O pedido chega direto no e-mail do artista.</li>
+              <li>Você recebe a resposta com orçamento e prazo no seu e-mail.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
-        <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" required>
-
-        <label for="tipo">Tipo de pedido</label>
-        <select id="tipo" name="tipo">
-          <option>Fan art</option>
-          <option>Corpo inteiro</option>
-          <option>Render realista</option>
-          <option>Outro</option>
-        </select>
-
-        <label for="mensagem">Mensagem</label>
-        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
-
-        <button class="botao" type="submit">Enviar mensagem</button>
-      </form>
-    </section>
-
+      <!-- Contato -->
+      <section id="contato" class="secao secao-alternada">
+        <div class="container-xl">
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-5">
+              <h2>Contato</h2>
+              <p class="texto-suave">Tem uma dúvida, uma proposta ou quer conversar sobre um trabalho? Mande uma mensagem.</p>
+              <ul class="canais list-unstyled mb-0" id="canais"></ul>
+            </div>
+            <div class="col-lg-7">
+              <form id="formContato" class="cartao-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-sm-6 campo">
+                    <label for="cNome" class="form-label">Nome</label>
+                    <input type="text" id="cNome" name="nome" class="form-control" autocomplete="name" maxlength="60" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-sm-6 campo">
+                    <label for="cEmail" class="form-label">E-mail</label>
+                    <input type="email" id="cEmail" name="email" class="form-control" autocomplete="email" maxlength="120" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-12 campo">
+                    <label for="cAssunto" class="form-label">Assunto</label>
+                    <select id="cAssunto" name="tipo" class="form-select"></select>
+                  </div>
+                  <div class="col-12 campo">
+                    <label for="cTexto" class="form-label">Mensagem</label>
+                    <textarea id="cTexto" name="texto" class="form-control" rows="5" required></textarea>
+                    <div class="d-flex"><div class="invalid-feedback d-block"></div><small class="texto-suave ms-auto" id="cContador"></small></div>
+                  </div>
+                </div>
+                <button class="btn botao mt-3" type="submit" id="botaoContato">Enviar mensagem</button>
+              </form>
+              <div id="contatoResultado" class="mt-3" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="rodape">
-    <p>&copy; 2026 Davi Veloso. Todas as artes pertencem ao autor.</p>
-    <a href="https://www.artstation.com/davi_veloso" target="_blank" rel="noopener">ArtStation</a>
-  </footer>
+  <div id="rodape"></div>
 
+  <noscript><p class="p-3 text-center">Este site precisa de JavaScript ativado para funcionar.</p></noscript>
+
+  <script src="vendor/jquery.min.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/dados-base.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
